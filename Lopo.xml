@@ -1,0 +1,91 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="Productos">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="ID" type="xs:int" minOccurs="0" />
+                <xs:element name="NOMBRE" type="xs:string" minOccurs="0" />
+                <xs:element name="PRECIO" type="xs:decimal" minOccurs="0" />
+                <xs:element name="FECHA" type="xs:dateTime" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="Clientes">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="DNI" type="xs:int" minOccurs="0" />
+                <xs:element name="Nombre" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="Carrito">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="DNI" type="xs:int" minOccurs="0" />
+                <xs:element name="ID" type="xs:int" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+      <xs:unique name="Constraint1">
+        <xs:selector xpath=".//Productos" />
+        <xs:field xpath="ID" />
+      </xs:unique>
+      <xs:unique name="Clientes_Constraint1" msdata:ConstraintName="Constraint1">
+        <xs:selector xpath=".//Clientes" />
+        <xs:field xpath="DNI" />
+      </xs:unique>
+      <xs:keyref name="FK_CLIENTE_CARRITO" refer="Clientes_Constraint1">
+        <xs:selector xpath=".//Carrito" />
+        <xs:field xpath="DNI" />
+      </xs:keyref>
+      <xs:keyref name="FK_PRODUCTOS_CARRITO" refer="Constraint1">
+        <xs:selector xpath=".//Carrito" />
+        <xs:field xpath="ID" />
+      </xs:keyref>
+    </xs:element>
+  </xs:schema>
+  <Productos>
+    <ID>1</ID>
+    <NOMBRE>LECHE</NOMBRE>
+    <PRECIO>12000</PRECIO>
+    <FECHA>2025-09-21T21:36:10.6877375-03:00</FECHA>
+  </Productos>
+  <Productos>
+    <ID>2</ID>
+    <NOMBRE>COCA</NOMBRE>
+    <PRECIO>2400</PRECIO>
+    <FECHA>2025-09-21T21:36:10.6877375-03:00</FECHA>
+  </Productos>
+  <Productos>
+    <ID>3</ID>
+    <NOMBRE>LECHUGA</NOMBRE>
+    <PRECIO>1500</PRECIO>
+    <FECHA>2025-09-21T21:36:10.6877375-03:00</FECHA>
+  </Productos>
+  <Clientes>
+    <DNI>1</DNI>
+    <Nombre>JUAN</Nombre>
+  </Clientes>
+  <Clientes>
+    <DNI>2</DNI>
+    <Nombre>PEDRO</Nombre>
+  </Clientes>
+  <Clientes>
+    <DNI>3</DNI>
+    <Nombre>LEANDRO</Nombre>
+  </Clientes>
+  <Carrito>
+    <DNI>2</DNI>
+    <ID>2</ID>
+  </Carrito>
+  <Carrito>
+    <DNI>1</DNI>
+    <ID>1</ID>
+  </Carrito>
+</NewDataSet>
